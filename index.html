@@ -5,133 +5,517 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Inventaris AMER119 RSSA</title>
 <script src="https://cdn.tailwindcss.com"></script>
+
 <style>
 :root{--red:#dc171f;--dark:#850b13;--gold:#ffd34e}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#ff555b 0%,#e51d28 38%,#a90818 78%,#650611 120%);font-family:Arial,sans-serif;color:white}
+
+body{
+    margin:0;
+    min-height:100vh;
+    background:radial-gradient(ellipse at 50% -15%,#ff555b 0%,#e51d28 38%,#a90818 78%,#650611 120%);
+    font-family:Arial,sans-serif;
+    color:white;
+}
+
 .page{width:100%;max-width:1400px;margin:auto;padding:25px 35px}
+
 .hero{text-align:center;padding:15px 0 25px}
-.logo{width:112px;height:112px;object-fit:contain;border-radius:50%;border:4px solid white;background:white;padding:4px;box-shadow:0 0 0 7px #ffffff22,0 10px 30px #48000866}
-.hero h1{font-size:clamp(30px,4vw,43px);font-weight:900;letter-spacing:.8px;margin:17px 0 7px;text-shadow:0 3px 12px #65061166}
+
+.logo{
+    width:112px;
+    height:112px;
+    object-fit:contain;
+    border-radius:50%;
+    border:4px solid white;
+    background:white;
+    padding:4px;
+    box-shadow:0 0 0 7px #ffffff22,0 10px 30px #48000866;
+}
+
+.hero h1{
+    font-size:clamp(30px,4vw,43px);
+    font-weight:900;
+    letter-spacing:.8px;
+    margin:17px 0 7px;
+    text-shadow:0 3px 12px #65061166;
+}
+
 .hero p{font-size:15px;color:#ffe0df;letter-spacing:2px;font-weight:700}
-.photo-wrap{position:relative;max-width:1100px;margin:0 auto 27px;padding:6px;border:1px solid #ffffff80;border-radius:23px;background:#ffffff20;box-shadow:0 14px 40px #58000855}
-.photo{display:block;width:100%;height:clamp(230px,30vw,340px);object-fit:cover;border-radius:17px}
-.photo-label{position:absolute;bottom:20px;left:20px;padding:10px 17px;border-radius:9px;background:#8b0712eF;font-size:13px;font-weight:900;letter-spacing:1px;box-shadow:0 4px 15px #0005}
-.clock-panel{max-width:1100px;margin:0 auto 27px;padding:19px 25px;border:1px solid #ffffff70;border-radius:18px;background:linear-gradient(120deg,#ffffff25,#ffffff0d);box-shadow:0 8px 25px #58000835;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+
+/* =========================================
+   BACKGROUND FOTO AMBULANS + LOGO CENTER
+========================================= */
+.photo-wrap{
+    position:relative;
+    max-width:1100px;
+    min-height:420px;
+    margin:0 auto 27px;
+    padding:25px;
+    border:1px solid #ffffff80;
+    border-radius:23px;
+    background:
+        linear-gradient(135deg,#850b13b8,#a9081899),
+        url("https://raw.githubusercontent.com/ambulan119/inventarisambulans119/main/ambulans.jpeg") center/cover no-repeat;
+    box-shadow:0 14px 40px #58000855;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+}
+
+.photo-wrap::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(circle at center,#ffffff18,transparent 72%);
+    pointer-events:none;
+}
+
+.photo{
+    position:absolute;
+    width:min(72%,430px);
+    height:auto;
+    max-height:85%;
+    object-fit:contain;
+    opacity:.95;
+    filter:drop-shadow(0 10px 25px #35000699);
+    z-index:1;
+}
+
+.photo-label{
+    position:absolute;
+    bottom:20px;
+    left:50%;
+    transform:translateX(-50%);
+    padding:11px 22px;
+    border-radius:9px;
+    background:#850b13ef;
+    font-size:14px;
+    font-weight:900;
+    letter-spacing:1px;
+    white-space:nowrap;
+    box-shadow:0 4px 15px #0005;
+    z-index:2;
+}
+
+/* JAM DIGITAL */
+.clock-panel{
+    max-width:1100px;
+    margin:0 auto 27px;
+    padding:19px 25px;
+    border:1px solid #ffffff70;
+    border-radius:18px;
+    background:linear-gradient(120deg,#ffffff25,#ffffff0d);
+    box-shadow:0 8px 25px #58000835;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
 .clock-left{display:flex;align-items:center;gap:15px}
-.clock-icon{width:55px;height:55px;display:flex;align-items:center;justify-content:center;background:#ffffff20;border:1px solid #ffffff50;border-radius:15px;font-size:29px}
-.clock-caption{font-size:12px;font-weight:800;letter-spacing:1.5px;color:#ffe0df;margin-bottom:5px}
-.clock-time{font-size:clamp(28px,4vw,39px);font-weight:900;letter-spacing:2px;font-variant-numeric:tabular-nums;text-shadow:0 3px 10px #65061155}
+
+.clock-icon{
+    width:55px;
+    height:55px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#ffffff20;
+    border:1px solid #ffffff50;
+    border-radius:15px;
+    font-size:29px;
+}
+
+.clock-caption{
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:1.5px;
+    color:#ffe0df;
+    margin-bottom:5px;
+}
+
+.clock-time{
+    font-size:clamp(28px,4vw,39px);
+    font-weight:900;
+    letter-spacing:2px;
+    font-variant-numeric:tabular-nums;
+    text-shadow:0 3px 10px #65061155;
+}
+
 .clock-date{text-align:right;font-size:17px;font-weight:800;line-height:1.6}
 .clock-date small{display:block;font-size:12px;color:#ffe0df;font-weight:600}
+
+/* PENCARIAN */
 .search-wrap{max-width:1100px;margin:0 auto 23px}
-.search-label{font-size:14px;font-weight:900;letter-spacing:1.3px;margin:0 0 10px 5px;color:#ffe3df}
+
+.search-label{
+    font-size:14px;
+    font-weight:900;
+    letter-spacing:1.3px;
+    margin:0 0 10px 5px;
+    color:#ffe3df;
+}
+
 .search-box{position:relative}
-.search-box input{width:100%;padding:19px 20px 19px 58px;border:2px solid #ffffff90;border-radius:15px;background:white;color:#262626;font-size:17px;font-weight:600;outline:none;box-shadow:0 6px 20px #58000835;transition:.2s}
-.search-box input:focus{border-color:var(--gold);box-shadow:0 0 0 5px #ffd34e44}
-.search-icon{position:absolute;left:20px;top:50%;transform:translateY(-50%);font-size:25px;color:#bd1720}
-.menu-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:1100px;margin:0 auto 16px}
+
+.search-box input{
+    width:100%;
+    padding:19px 20px 19px 58px;
+    border:2px solid #ffffff90;
+    border-radius:15px;
+    background:white;
+    color:#262626;
+    font-size:17px;
+    font-weight:600;
+    outline:none;
+    box-shadow:0 6px 20px #58000835;
+    transition:.2s;
+}
+
+.search-box input:focus{
+    border-color:var(--gold);
+    box-shadow:0 0 0 5px #ffd34e44;
+}
+
+.search-icon{
+    position:absolute;
+    left:20px;
+    top:50%;
+    transform:translateY(-50%);
+    font-size:25px;
+    color:#bd1720;
+}
+
+/* MENU */
+.menu-heading{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    max-width:1100px;
+    margin:0 auto 16px;
+}
+
 .menu-heading h2{font-size:21px;font-weight:900;letter-spacing:.6px}
 .menu-heading span{font-size:13px;color:#ffe1df;font-weight:800}
-#menuList{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.menu-item{width:100%;min-height:100px;text-align:left;display:flex;align-items:center;gap:18px;padding:18px 21px;border:1px solid #ffffff75;border-radius:17px;background:linear-gradient(135deg,#ffffff27,#ffffff0d);color:white;font-size:17px;font-weight:800;line-height:1.45;box-shadow:0 6px 18px #60000e35;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
-.menu-item:hover{transform:translateY(-4px);background:#ffffff35;border-color:var(--gold);box-shadow:0 12px 28px #58000866}
-.menu-icon{width:58px;height:58px;flex:0 0 58px;display:flex;align-items:center;justify-content:center;border-radius:15px;background:#ffffff22;border:1px solid #ffffff35;font-size:30px}
+
+#menuList{
+    max-width:1100px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:16px;
+}
+
+.menu-item{
+    width:100%;
+    min-height:100px;
+    text-align:left;
+    display:flex;
+    align-items:center;
+    gap:18px;
+    padding:18px 21px;
+    border:1px solid #ffffff75;
+    border-radius:17px;
+    background:linear-gradient(135deg,#ffffff27,#ffffff0d);
+    color:white;
+    font-size:17px;
+    font-weight:800;
+    line-height:1.45;
+    box-shadow:0 6px 18px #60000e35;
+    cursor:pointer;
+    transition:transform .2s,border-color .2s,background .2s;
+}
+
+.menu-item:hover{
+    transform:translateY(-4px);
+    background:#ffffff35;
+    border-color:var(--gold);
+    box-shadow:0 12px 28px #58000866;
+}
+
+.menu-icon{
+    width:58px;
+    height:58px;
+    flex:0 0 58px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:15px;
+    background:#ffffff22;
+    border:1px solid #ffffff35;
+    font-size:30px;
+}
+
 .menu-text{flex:1}
 .menu-arrow{font-size:29px;color:#ffdf65;opacity:.9}
+
+/* FORM */
 #formSection{max-width:1200px;margin:0 auto;padding:5px 0 20px}
-.back-btn{display:inline-flex;align-items:center;gap:10px;padding:14px 23px;margin-bottom:17px;background:#ffd34e;color:#751018;border:0;border-radius:12px;font-size:15px;font-weight:900;box-shadow:0 5px 16px #50000855;cursor:pointer;transition:.2s}
-.back-btn:hover{background:#ffe58b;transform:translateY(-2px)}
-#formFrame{width:100%;min-height:100vh;border:0;border-radius:17px;background:white;box-shadow:0 10px 30px #57000c55}
-footer{margin-top:25px;padding:23px 10px 17px;text-align:center;color:#ffe0df;font-size:13px;letter-spacing:.6px;border-top:1px solid #ffffff35}
-footer strong{color:white;font-size:14px}
-footer .footer-sub{display:block;margin-top:7px;font-size:11px;color:#ffffffb8}
-@media(max-width:700px){
-.page{padding:15px 14px}
-.hero{padding:10px 0 18px}
-.logo{width:88px;height:88px}
-.hero h1{font-size:26px}
-.hero p{font-size:11px;letter-spacing:1.2px}
-.photo-wrap{margin-bottom:18px}
-.photo{height:190px}
-.photo-label{font-size:10px;bottom:13px;left:13px}
-.clock-panel{padding:15px;gap:12px}
-.clock-icon{width:45px;height:45px;font-size:24px}
-.clock-time{font-size:29px}
-.clock-date{font-size:14px}
-#menuList{grid-template-columns:1fr;gap:11px}
-.menu-item{min-height:80px;padding:13px 15px;font-size:15px}
-.menu-icon{width:49px;height:49px;flex-basis:49px;font-size:26px}
-.search-box input{padding:16px 14px 16px 48px;font-size:15px}
-.menu-heading h2{font-size:17px}
-.menu-heading span{font-size:10px}
+
+.back-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:14px 23px;
+    margin-bottom:17px;
+    background:#ffd34e;
+    color:#751018;
+    border:0;
+    border-radius:12px;
+    font-size:15px;
+    font-weight:900;
+    box-shadow:0 5px 16px #50000855;
+    cursor:pointer;
+    transition:.2s;
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+.back-btn:hover{background:#ffe58b;transform:translateY(-2px)}
+
+#formFrame{
+    width:100%;
+    min-height:100vh;
+    border:0;
+    border-radius:17px;
+    background:white;
+    box-shadow:0 10px 30px #57000c55;
+}
+
+/* FOOTER */
+footer{
+    margin-top:25px;
+    padding:23px 10px 17px;
+    text-align:center;
+    color:#ffe0df;
+    font-size:13px;
+    letter-spacing:.6px;
+    border-top:1px solid #ffffff35;
+}
+
+footer strong{color:white;font-size:14px}
+
+footer .footer-sub{
+    display:block;
+    margin-top:7px;
+    font-size:11px;
+    color:#ffffffb8;
+}
+
+/* RESPONSIVE MOBILE */
+@media(max-width:700px){
+
+    .page{padding:15px 14px}
+
+    .hero{padding:10px 0 18px}
+
+    .logo{width:88px;height:88px}
+
+    .hero h1{font-size:26px}
+
+    .hero p{font-size:11px;letter-spacing:1.2px}
+
+    .photo-wrap{
+        min-height:270px;
+        margin-bottom:18px;
+        padding:15px;
+    }
+
+    .photo{
+        width:min(82%,300px);
+        max-height:82%;
+    }
+
+    .photo-label{
+        font-size:10px;
+        bottom:13px;
+        padding:9px 14px;
+    }
+
+    .clock-panel{padding:15px;gap:12px}
+
+    .clock-icon{width:45px;height:45px;font-size:24px}
+
+    .clock-time{font-size:29px}
+
+    .clock-date{font-size:14px}
+
+    #menuList{grid-template-columns:1fr;gap:11px}
+
+    .menu-item{min-height:80px;padding:13px 15px;font-size:15px}
+
+    .menu-icon{width:49px;height:49px;flex-basis:49px;font-size:26px}
+
+    .search-box input{padding:16px 14px 16px 48px;font-size:15px}
+
+    .menu-heading h2{font-size:17px}
+
+    .menu-heading span{font-size:10px}
+}
+
+@media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+        scroll-behavior:auto!important;
+        transition:none!important;
+    }
+}
 </style>
 </head>
+
 <body>
 <div class="page">
 
+<!-- HEADER -->
 <header class="hero">
-<img src="https://raw.githubusercontent.com/ambulan119/inventarisambulans119/main/logo.png" class="logo" alt="Logo AMER119">
-<h1>INVENTARIS AMER119 RSSA</h1>
-<p>RESPONSIVE AND SAFETY FIRST</p>
+    <img
+        src="https://raw.githubusercontent.com/ambulan119/inventarisambulans119/main/logo.png"
+        class="logo"
+        alt="Logo AMER119">
+
+    <h1>INVENTARIS AMER119 RSSA</h1>
+    <p>RESPONSIVE AND SAFETY FIRST</p>
 </header>
 
+<!-- BACKGROUND FOTO AMBULANS + LOGO CENTER -->
 <section class="photo-wrap">
-<img src="https://raw.githubusercontent.com/ambulan119/inventarisambulans119/main/ambulans.jpeg" class="photo" alt="Ambulans AMER119 RSSA">
-<div class="photo-label">🚑 AMBULANS EMERGENSI 119</div>
+
+    <img
+        src="https://raw.githubusercontent.com/ambulan119/inventarisambulans119/main/logo.png"
+        class="photo"
+        alt="Logo AMER119 RSSA">
+
+    <div class="photo-label">
+        🚑 AMBULANS EMERGENSI 119 RSSA
+    </div>
+
 </section>
 
 <!-- JAM DIGITAL DAN TANGGAL -->
 <section class="clock-panel">
-<div class="clock-left">
-<div class="clock-icon">🕒</div>
-<div>
-<div class="clock-caption">WAKTU SEKARANG · WIB</div>
-<div id="digitalClock" class="clock-time">00:00:00</div>
-</div>
-</div>
-<div class="clock-date">
-<div id="digitalDay">Memuat hari...</div>
-<div id="digitalDate">Memuat tanggal...</div>
-<small>Zona Waktu Indonesia Barat (UTC+7)</small>
-</div>
+
+    <div class="clock-left">
+        <div class="clock-icon">🕒</div>
+
+        <div>
+            <div class="clock-caption">WAKTU SEKARANG · WIB</div>
+            <div id="digitalClock" class="clock-time">00:00:00</div>
+        </div>
+    </div>
+
+    <div class="clock-date">
+        <div id="digitalDay">Memuat hari...</div>
+        <div id="digitalDate">Memuat tanggal...</div>
+        <small>Zona Waktu Indonesia Barat (UTC+7)</small>
+    </div>
+
 </section>
 
+<!-- PENCARIAN -->
 <div id="searchBox" class="search-wrap">
-<div class="search-label">🔎 PENCARIAN INVENTARIS</div>
-<div class="search-box">
-<span class="search-icon">⌕</span>
-<input id="searchInput" type="text" placeholder="Cari menu inventaris..." autocomplete="off">
-</div>
+
+    <div class="search-label">🔎 PENCARIAN INVENTARIS</div>
+
+    <div class="search-box">
+        <span class="search-icon">⌕</span>
+        <input
+            id="searchInput"
+            type="text"
+            placeholder="Cari menu inventaris..."
+            autocomplete="off">
+    </div>
+
 </div>
 
+<!-- JUDUL MENU -->
 <div class="menu-heading">
-<h2>📋 MENU INVENTARIS</h2>
-<span>8 FORMULIR PELAPORAN</span>
+    <h2>📋 MENU INVENTARIS</h2>
+    <span>8 FORMULIR PELAPORAN</span>
 </div>
 
+<!-- DAFTAR MENU -->
 <main id="menuList">
-<button onclick="loadForm('https://forms.gle/Ff13G9Ffi5JD6ErH7')" class="menu-item"><span class="menu-icon">👜</span><span class="menu-text">Inventaris Tas Emergensi</span><span class="menu-arrow">›</span></button>
-<button onclick="loadForm('https://forms.gle/sdENiCg3fZrRD8UY9')" class="menu-item"><span class="menu-icon">🚑</span><span class="menu-text">Alkes Armada Premio</span><span class="menu-arrow">›</span></button>
-<button onclick="loadForm('https://forms.gle/QaeBhCvBRSixP9iT8')" class="menu-item"><span class="menu-icon">🚐</span><span class="menu-text">Alkes Armada Comuter</span><span class="menu-arrow">›</span></button>
-<button onclick="loadForm('https://forms.gle/nZJn4RrbeC4acY619')" class="menu-item"><span class="menu-icon">🧴</span><span class="menu-text">Alkes Armada Infeksius ELF</span><span class="menu-arrow">›</span></button>
-<button onclick="loadForm('https://forms.gle/mRHAWTMiTKqTHQQ57')" class="menu-item"><span class="menu-icon">👨‍⚕️</span><span class="menu-text">Inventaris Driver Ambulans Premio</span><span class="menu-arrow">›</span></button>
-<button onclick="loadForm('https://forms.gle/EE1SJBDTFRWrx6N96')" class="menu-item"><span class="menu-icon">👨‍⚕️</span><span class="menu-text">Inventaris Driver Ambulans Comuter</span><span class="menu-arrow">›</span></button>
-<button onclick="loadForm('https://forms.gle/b2UQsD4rFQxjEzg26')" class="menu-item"><span class="menu-icon">👨‍⚕️</span><span class="menu-text">Inventaris Driver Ambulans Elf</span><span class="menu-arrow">›</span></button>
-<button onclick="loadForm('https://forms.gle/SAtp8TpnuWD2UNwd7')" class="menu-item"><span class="menu-icon">🧹</span><span class="menu-text">Pembersihan dan Dekontaminasi</span><span class="menu-arrow">›</span></button>
+
+    <button onclick="loadForm('https://forms.gle/Ff13G9Ffi5JD6ErH7')" class="menu-item">
+        <span class="menu-icon">👜</span>
+        <span class="menu-text">Inventaris Tas Emergensi</span>
+        <span class="menu-arrow">›</span>
+    </button>
+
+    <button onclick="loadForm('https://forms.gle/sdENiCg3fZrRD8UY9')" class="menu-item">
+        <span class="menu-icon">🚑</span>
+        <span class="menu-text">Alkes Armada Premio</span>
+        <span class="menu-arrow">›</span>
+    </button>
+
+    <button onclick="loadForm('https://forms.gle/QaeBhCvBRSixP9iT8')" class="menu-item">
+        <span class="menu-icon">🚐</span>
+        <span class="menu-text">Alkes Armada Comuter</span>
+        <span class="menu-arrow">›</span>
+    </button>
+
+    <button onclick="loadForm('https://forms.gle/nZJn4RrbeC4acY619')" class="menu-item">
+        <span class="menu-icon">🧴</span>
+        <span class="menu-text">Alkes Armada Infeksius ELF</span>
+        <span class="menu-arrow">›</span>
+    </button>
+
+    <button onclick="loadForm('https://forms.gle/mRHAWTMiTKqTHQQ57')" class="menu-item">
+        <span class="menu-icon">👨‍⚕️</span>
+        <span class="menu-text">Inventaris Driver Ambulans Premio</span>
+        <span class="menu-arrow">›</span>
+    </button>
+
+    <button onclick="loadForm('https://forms.gle/EE1SJBDTFRWrx6N96')" class="menu-item">
+        <span class="menu-icon">👨‍⚕️</span>
+        <span class="menu-text">Inventaris Driver Ambulans Comuter</span>
+        <span class="menu-arrow">›</span>
+    </button>
+
+    <button onclick="loadForm('https://forms.gle/b2UQsD4rFQxjEzg26')" class="menu-item">
+        <span class="menu-icon">👨‍⚕️</span>
+        <span class="menu-text">Inventaris Driver Ambulans Elf</span>
+        <span class="menu-arrow">›</span>
+    </button>
+
+    <button onclick="loadForm('https://forms.gle/SAtp8TpnuWD2UNwd7')" class="menu-item">
+        <span class="menu-icon">🧹</span>
+        <span class="menu-text">Pembersihan dan Dekontaminasi</span>
+        <span class="menu-arrow">›</span>
+    </button>
+
 </main>
 
+<!-- FORM GOOGLE -->
 <section id="formSection" class="hidden">
-<button onclick="backToMenu()" class="back-btn">⬅ KEMBALI KE MENU</button>
-<iframe id="formFrame" src="" title="Formulir Inventaris AMER119" frameborder="0" marginheight="0" marginwidth="0"></iframe>
+
+    <button onclick="backToMenu()" class="back-btn">
+        ⬅ KEMBALI KE MENU
+    </button>
+
+    <iframe
+        id="formFrame"
+        src=""
+        title="Formulir Inventaris AMER119"
+        frameborder="0"
+        marginheight="0"
+        marginwidth="0">
+    </iframe>
+
 </section>
 
+<!-- FOOTER -->
 <footer>
-© <span id="footerYear"></span> <strong>AMER119 RSSA</strong> · Siaga 24 Jam · Profesional Melayani
-<span class="footer-sub">Ambulans Emergensi 119 IGD RSUD Dr. Saiful Anwar · Malang</span>
+    © <span id="footerYear"></span>
+    <strong>AMER119 RSSA</strong>
+    · Siaga 24 Jam · Profesional Melayani
+
+    <span class="footer-sub">
+        Ambulans Emergensi 119 IGD RSUD Dr. Saiful Anwar · Malang
+    </span>
 </footer>
+
 </div>
 
 <script>
@@ -143,55 +527,115 @@ const formSection=document.getElementById("formSection");
 const formFrame=document.getElementById("formFrame");
 const menuHeading=document.querySelector(".menu-heading");
 
+// ======================================
 // PENCARIAN MENU
-searchInput.addEventListener("keyup",function(){
-let filter=searchInput.value.toLowerCase();
-menuItems.forEach(item=>{
-let text=item.textContent.toLowerCase();
-item.style.display=text.includes(filter)?"flex":"none";
-});
+// ======================================
+searchInput.addEventListener("input",function(){
+
+    let filter=searchInput.value.toLowerCase();
+
+    menuItems.forEach(item=>{
+        let text=item.textContent.toLowerCase();
+        item.style.display=text.includes(filter)?"flex":"none";
+    });
+
 });
 
-// JAM DIGITAL DAN TANGGAL WIB
+// ======================================
+// JAM DIGITAL, HARI, TANGGAL WIB
+// ======================================
 function updateClock(){
-const now=new Date();
-const timeOptions={timeZone:"Asia/Jakarta",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false};
-const dayOptions={timeZone:"Asia/Jakarta",weekday:"long"};
-const dateOptions={timeZone:"Asia/Jakarta",day:"2-digit",month:"long",year:"numeric"};
-document.getElementById("digitalClock").textContent=new Intl.DateTimeFormat("id-ID",timeOptions).format(now);
-document.getElementById("digitalDay").textContent=new Intl.DateTimeFormat("id-ID",dayOptions).format(now);
-document.getElementById("digitalDate").textContent=new Intl.DateTimeFormat("id-ID",dateOptions).format(now);
-document.getElementById("footerYear").textContent=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Jakarta",year:"numeric"}).format(now);
+
+    const now=new Date();
+
+    const timeOptions={
+        timeZone:"Asia/Jakarta",
+        hour:"2-digit",
+        minute:"2-digit",
+        second:"2-digit",
+        hour12:false
+    };
+
+    const dayOptions={
+        timeZone:"Asia/Jakarta",
+        weekday:"long"
+    };
+
+    const dateOptions={
+        timeZone:"Asia/Jakarta",
+        day:"2-digit",
+        month:"long",
+        year:"numeric"
+    };
+
+    document.getElementById("digitalClock").textContent=
+        new Intl.DateTimeFormat("id-ID",timeOptions).format(now);
+
+    document.getElementById("digitalDay").textContent=
+        new Intl.DateTimeFormat("id-ID",dayOptions).format(now);
+
+    document.getElementById("digitalDate").textContent=
+        new Intl.DateTimeFormat("id-ID",dateOptions).format(now);
+
+    document.getElementById("footerYear").textContent=
+        new Intl.DateTimeFormat("en-US",{
+            timeZone:"Asia/Jakarta",
+            year:"numeric"
+        }).format(now);
+
 }
+
 updateClock();
 setInterval(updateClock,1000);
 
+// ======================================
 // LOAD GOOGLE FORM
+// ======================================
 function loadForm(url){
-formFrame.src=url;
-resizeIframe();
-formSection.classList.remove("hidden");
-menuList.classList.add("hidden");
-searchBox.classList.add("hidden");
-menuHeading.classList.add("hidden");
-formSection.scrollIntoView({behavior:"smooth"});
+
+    formFrame.src=url;
+
+    resizeIframe();
+
+    formSection.classList.remove("hidden");
+    menuList.classList.add("hidden");
+    searchBox.classList.add("hidden");
+    menuHeading.classList.add("hidden");
+
+    formSection.scrollIntoView({behavior:"smooth"});
+
 }
 
+// ======================================
 // KEMBALI KE MENU
+// ======================================
 function backToMenu(){
-formFrame.src="";
-formSection.classList.add("hidden");
-menuList.classList.remove("hidden");
-searchBox.classList.remove("hidden");
-menuHeading.classList.remove("hidden");
-window.scrollTo({top:0,behavior:"smooth"});
+
+    formFrame.src="";
+
+    formSection.classList.add("hidden");
+    menuList.classList.remove("hidden");
+    searchBox.classList.remove("hidden");
+    menuHeading.classList.remove("hidden");
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
 }
 
+// ======================================
 // RESPONSIVE IFRAME
+// ======================================
 function resizeIframe(){
-formFrame.style.height=window.innerHeight+"px";
+
+    formFrame.style.height=window.innerHeight+"px";
+
 }
+
 window.addEventListener("resize",resizeIframe);
 </script>
+
 </body>
 </html>
