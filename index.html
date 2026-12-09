@@ -7,20 +7,48 @@
 <script src="https://cdn.tailwindcss.com"></script>
 
 <style>
-:root{--red:#dc171f;--dark:#850b13;--gold:#ffd34e}
+:root{
+    --red:#dc171f;
+    --dark:#850b13;
+    --gold:#ffd34e;
+    --panel:rgba(65,0,8,.78);
+}
+
 *{box-sizing:border-box}
+
+html{min-height:100%;scroll-behavior:smooth}
 
 body{
     margin:0;
     min-height:100vh;
-    background:radial-gradient(ellipse at 50% -15%,#ff555b 0%,#e51d28 38%,#a90818 78%,#650611 120%);
+    background:
+        linear-gradient(
+            135deg,
+            rgba(75,0,8,.88),
+            rgba(133,11,19,.84),
+            rgba(45,0,5,.91)
+        ),
+        url("https://raw.githubusercontent.com/ambulan119/inventarisambulans119/main/ambulans.jpeg")
+        center center / cover fixed no-repeat;
     font-family:Arial,sans-serif;
-    color:white;
+    color:#fff;
 }
 
-.page{width:100%;max-width:1400px;margin:auto;padding:25px 35px}
+/* LAPISAN KONTEN */
+.page{
+    position:relative;
+    z-index:1;
+    width:100%;
+    max-width:1400px;
+    margin:auto;
+    padding:25px 35px;
+}
 
-.hero{text-align:center;padding:15px 0 25px}
+/* HEADER */
+.hero{
+    text-align:center;
+    padding:15px 0 25px;
+}
 
 .logo{
     width:112px;
@@ -30,84 +58,103 @@ body{
     border:4px solid white;
     background:white;
     padding:4px;
-    box-shadow:0 0 0 7px #ffffff22,0 10px 30px #48000866;
+    box-shadow:0 0 0 7px #ffffff25,0 10px 30px #0009;
 }
 
 .hero h1{
+    display:table;
+    max-width:100%;
+    margin:20px auto 9px;
+    padding:8px 20px;
+    border-radius:10px;
+    background:rgba(55,0,5,.65);
     font-size:clamp(30px,4vw,43px);
     font-weight:900;
     letter-spacing:.8px;
-    margin:17px 0 7px;
-    text-shadow:0 3px 12px #65061166;
+    color:#fff;
+    text-shadow:0 3px 5px #000,0 0 15px #000;
 }
 
-.hero p{font-size:15px;color:#ffe0df;letter-spacing:2px;font-weight:700}
+.hero p{
+    display:table;
+    margin:0 auto;
+    padding:7px 17px;
+    border-radius:7px;
+    background:rgba(55,0,5,.72);
+    color:#fff;
+    font-size:14px;
+    letter-spacing:2px;
+    font-weight:900;
+    text-shadow:0 2px 4px #000;
+}
 
-/* =========================================
-   BACKGROUND FOTO AMBULANS + LOGO CENTER
-========================================= */
+/* LOGO BESAR DI TENGAH */
 .photo-wrap{
     position:relative;
     max-width:1100px;
-    min-height:420px;
+    min-height:330px;
     margin:0 auto 27px;
-    padding:25px;
-    border:1px solid #ffffff80;
-    border-radius:23px;
-    background:
-        linear-gradient(135deg,#850b13b8,#a9081899),
-        url("https://raw.githubusercontent.com/ambulan119/inventarisambulans119/main/ambulans.jpeg") center/cover no-repeat;
-    box-shadow:0 14px 40px #58000855;
     display:flex;
     align-items:center;
     justify-content:center;
     overflow:hidden;
+    border:1px solid #ffffff35;
+    border-radius:22px;
+    background:rgba(45,0,5,.30);
+    box-shadow:0 12px 35px #0007;
 }
 
 .photo-wrap::before{
     content:"";
     position:absolute;
     inset:0;
-    background:radial-gradient(circle at center,#ffffff18,transparent 72%);
-    pointer-events:none;
+    background:radial-gradient(
+        circle at center,
+        rgba(255,255,255,.08),
+        rgba(45,0,5,.28) 75%
+    );
 }
 
 .photo{
-    position:absolute;
-    width:min(72%,430px);
-    height:auto;
-    max-height:85%;
-    object-fit:contain;
-    opacity:.95;
-    filter:drop-shadow(0 10px 25px #35000699);
+    position:relative;
     z-index:1;
+    display:block;
+    width:min(65%,400px);
+    max-height:290px;
+    object-fit:contain;
+    filter:drop-shadow(0 10px 22px #000b);
 }
 
 .photo-label{
     position:absolute;
-    bottom:20px;
+    z-index:2;
+    bottom:18px;
     left:50%;
     transform:translateX(-50%);
-    padding:11px 22px;
+    padding:10px 20px;
+    border:1px solid #ffffff55;
     border-radius:9px;
-    background:#850b13ef;
-    font-size:14px;
+    background:rgba(65,0,5,.92);
+    color:#fff;
+    font-size:13px;
     font-weight:900;
     letter-spacing:1px;
     white-space:nowrap;
-    box-shadow:0 4px 15px #0005;
-    z-index:2;
+    text-shadow:0 2px 4px #000;
+    box-shadow:0 4px 15px #0007;
 }
 
 /* JAM DIGITAL */
 .clock-panel{
     max-width:1100px;
     margin:0 auto 27px;
-    padding:19px 25px;
-    border:1px solid #ffffff70;
-    border-radius:18px;
-    background:linear-gradient(120deg,#ffffff25,#ffffff0d);
-    box-shadow:0 8px 25px #58000835;
+    padding:20px 25px;
+    border:1px solid #ffffff45;
+    border-radius:17px;
+    background:rgba(48,0,6,.83);
+    box-shadow:0 8px 25px #0006;
+    backdrop-filter:blur(9px);
+    -webkit-backdrop-filter:blur(9px);
     display:flex;
     align-items:center;
     justify-content:space-between;
@@ -115,7 +162,11 @@ body{
     flex-wrap:wrap;
 }
 
-.clock-left{display:flex;align-items:center;gap:15px}
+.clock-left{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
 
 .clock-icon{
     width:55px;
@@ -123,18 +174,19 @@ body{
     display:flex;
     align-items:center;
     justify-content:center;
-    background:#ffffff20;
-    border:1px solid #ffffff50;
-    border-radius:15px;
+    background:rgba(255,255,255,.12);
+    border:1px solid #ffffff55;
+    border-radius:14px;
     font-size:29px;
 }
 
 .clock-caption{
     font-size:12px;
-    font-weight:800;
+    font-weight:900;
     letter-spacing:1.5px;
-    color:#ffe0df;
+    color:#ffe58b;
     margin-bottom:5px;
+    text-shadow:0 2px 4px #000;
 }
 
 .clock-time{
@@ -142,42 +194,69 @@ body{
     font-weight:900;
     letter-spacing:2px;
     font-variant-numeric:tabular-nums;
-    text-shadow:0 3px 10px #65061155;
+    color:#fff;
+    text-shadow:0 3px 8px #000;
 }
 
-.clock-date{text-align:right;font-size:17px;font-weight:800;line-height:1.6}
-.clock-date small{display:block;font-size:12px;color:#ffe0df;font-weight:600}
+.clock-date{
+    text-align:right;
+    font-size:17px;
+    font-weight:900;
+    line-height:1.6;
+    color:#fff;
+    text-shadow:0 2px 5px #000;
+}
+
+.clock-date small{
+    display:block;
+    font-size:12px;
+    color:#ffe58b;
+    font-weight:700;
+}
 
 /* PENCARIAN */
-.search-wrap{max-width:1100px;margin:0 auto 23px}
+.search-wrap{
+    max-width:1100px;
+    margin:0 auto 23px;
+}
 
 .search-label{
+    display:table;
+    margin:0 0 10px 4px;
+    padding:7px 13px;
+    border-radius:7px;
+    background:rgba(48,0,6,.88);
+    color:#ffe58b;
     font-size:14px;
     font-weight:900;
-    letter-spacing:1.3px;
-    margin:0 0 10px 5px;
-    color:#ffe3df;
+    letter-spacing:1px;
+    text-shadow:0 2px 4px #000;
 }
 
 .search-box{position:relative}
 
 .search-box input{
     width:100%;
-    padding:19px 20px 19px 58px;
-    border:2px solid #ffffff90;
-    border-radius:15px;
-    background:white;
-    color:#262626;
+    padding:18px 20px 18px 58px;
+    border:2px solid #fff;
+    border-radius:13px;
+    background:#fff;
+    color:#202020;
     font-size:17px;
-    font-weight:600;
+    font-weight:700;
     outline:none;
-    box-shadow:0 6px 20px #58000835;
+    box-shadow:0 6px 20px #0006;
     transition:.2s;
+}
+
+.search-box input::placeholder{
+    color:#777;
+    opacity:1;
 }
 
 .search-box input:focus{
     border-color:var(--gold);
-    box-shadow:0 0 0 5px #ffd34e44;
+    box-shadow:0 0 0 4px #ffd34e55,0 6px 20px #0006;
 }
 
 .search-icon{
@@ -189,7 +268,7 @@ body{
     color:#bd1720;
 }
 
-/* MENU */
+/* JUDUL MENU */
 .menu-heading{
     display:flex;
     align-items:center;
@@ -197,11 +276,27 @@ body{
     gap:10px;
     max-width:1100px;
     margin:0 auto 16px;
+    padding:13px 17px;
+    border:1px solid #ffffff40;
+    border-radius:11px;
+    background:rgba(48,0,6,.88);
+    box-shadow:0 5px 15px #0005;
 }
 
-.menu-heading h2{font-size:21px;font-weight:900;letter-spacing:.6px}
-.menu-heading span{font-size:13px;color:#ffe1df;font-weight:800}
+.menu-heading h2{
+    font-size:21px;
+    font-weight:900;
+    color:#fff;
+    text-shadow:0 2px 5px #000;
+}
 
+.menu-heading span{
+    font-size:13px;
+    color:#ffe58b;
+    font-weight:900;
+}
+
+/* DAFTAR MENU */
 #menuList{
     max-width:1100px;
     margin:0 auto;
@@ -218,23 +313,31 @@ body{
     align-items:center;
     gap:18px;
     padding:18px 21px;
-    border:1px solid #ffffff75;
-    border-radius:17px;
-    background:linear-gradient(135deg,#ffffff27,#ffffff0d);
-    color:white;
+    border:1px solid #ffffff65;
+    border-radius:15px;
+    background:rgba(55,0,7,.87);
+    color:#fff;
     font-size:17px;
-    font-weight:800;
+    font-weight:900;
     line-height:1.45;
-    box-shadow:0 6px 18px #60000e35;
+    text-shadow:0 2px 4px #000;
+    box-shadow:0 6px 18px #0006;
+    backdrop-filter:blur(7px);
+    -webkit-backdrop-filter:blur(7px);
     cursor:pointer;
     transition:transform .2s,border-color .2s,background .2s;
 }
 
 .menu-item:hover{
-    transform:translateY(-4px);
-    background:#ffffff35;
+    transform:translateY(-3px);
+    background:rgba(112,0,12,.96);
     border-color:var(--gold);
-    box-shadow:0 12px 28px #58000866;
+    box-shadow:0 12px 25px #0008;
+}
+
+.menu-item:focus-visible{
+    outline:3px solid var(--gold);
+    outline-offset:3px;
 }
 
 .menu-icon{
@@ -244,17 +347,30 @@ body{
     display:flex;
     align-items:center;
     justify-content:center;
-    border-radius:15px;
-    background:#ffffff22;
-    border:1px solid #ffffff35;
+    border-radius:13px;
+    background:rgba(255,255,255,.13);
+    border:1px solid #ffffff55;
     font-size:30px;
+    text-shadow:none;
 }
 
-.menu-text{flex:1}
-.menu-arrow{font-size:29px;color:#ffdf65;opacity:.9}
+.menu-text{
+    flex:1;
+    color:#fff;
+}
+
+.menu-arrow{
+    font-size:29px;
+    color:#ffe16b;
+    font-weight:900;
+}
 
 /* FORM */
-#formSection{max-width:1200px;margin:0 auto;padding:5px 0 20px}
+#formSection{
+    max-width:1200px;
+    margin:0 auto;
+    padding:5px 0 20px;
+}
 
 .back-btn{
     display:inline-flex;
@@ -263,49 +379,67 @@ body{
     padding:14px 23px;
     margin-bottom:17px;
     background:#ffd34e;
-    color:#751018;
-    border:0;
-    border-radius:12px;
+    color:#570710;
+    border:2px solid #fff0ad;
+    border-radius:11px;
     font-size:15px;
     font-weight:900;
-    box-shadow:0 5px 16px #50000855;
+    box-shadow:0 5px 16px #0007;
     cursor:pointer;
     transition:.2s;
 }
 
-.back-btn:hover{background:#ffe58b;transform:translateY(-2px)}
+.back-btn:hover{
+    background:#ffe58b;
+    transform:translateY(-2px);
+}
 
 #formFrame{
     width:100%;
     min-height:100vh;
     border:0;
-    border-radius:17px;
+    border-radius:15px;
     background:white;
-    box-shadow:0 10px 30px #57000c55;
+    box-shadow:0 10px 30px #0008;
 }
 
 /* FOOTER */
 footer{
-    margin-top:25px;
-    padding:23px 10px 17px;
+    margin-top:28px;
+    padding:23px 15px 17px;
     text-align:center;
-    color:#ffe0df;
+    color:#fff;
     font-size:13px;
-    letter-spacing:.6px;
-    border-top:1px solid #ffffff35;
+    font-weight:700;
+    letter-spacing:.5px;
+    line-height:1.8;
+    border:1px solid #ffffff35;
+    border-radius:12px;
+    background:rgba(43,0,5,.90);
+    box-shadow:0 5px 18px #0006;
+    text-shadow:0 2px 4px #000;
 }
 
-footer strong{color:white;font-size:14px}
+footer strong{
+    color:#ffe58b;
+    font-size:15px;
+}
 
 footer .footer-sub{
     display:block;
     margin-top:7px;
     font-size:11px;
-    color:#ffffffb8;
+    color:#fff;
+    font-weight:600;
 }
 
-/* RESPONSIVE MOBILE */
+/* MOBILE */
 @media(max-width:700px){
+
+    body{
+        background-attachment:scroll;
+        background-position:center center;
+    }
 
     .page{padding:15px 14px}
 
@@ -313,48 +447,98 @@ footer .footer-sub{
 
     .logo{width:88px;height:88px}
 
-    .hero h1{font-size:26px}
+    .hero h1{
+        font-size:25px;
+        padding:8px 10px;
+    }
 
-    .hero p{font-size:11px;letter-spacing:1.2px}
+    .hero p{
+        font-size:10px;
+        letter-spacing:1.1px;
+    }
 
     .photo-wrap{
-        min-height:270px;
+        min-height:260px;
         margin-bottom:18px;
-        padding:15px;
     }
 
     .photo{
-        width:min(82%,300px);
-        max-height:82%;
+        width:min(78%,280px);
+        max-height:190px;
     }
 
     .photo-label{
+        bottom:12px;
         font-size:10px;
-        bottom:13px;
-        padding:9px 14px;
+        padding:8px 12px;
     }
 
-    .clock-panel{padding:15px;gap:12px}
+    .clock-panel{
+        padding:15px;
+        gap:12px;
+    }
 
-    .clock-icon{width:45px;height:45px;font-size:24px}
+    .clock-icon{
+        width:45px;
+        height:45px;
+        font-size:24px;
+    }
 
-    .clock-time{font-size:29px}
+    .clock-time{font-size:28px}
 
-    .clock-date{font-size:14px}
+    .clock-date{
+        font-size:13px;
+        text-align:left;
+        width:100%;
+        padding-left:60px;
+    }
 
-    #menuList{grid-template-columns:1fr;gap:11px}
+    .clock-date small{font-size:11px}
 
-    .menu-item{min-height:80px;padding:13px 15px;font-size:15px}
+    .search-box input{
+        padding:16px 14px 16px 48px;
+        font-size:15px;
+    }
 
-    .menu-icon{width:49px;height:49px;flex-basis:49px;font-size:26px}
+    .menu-heading{
+        padding:11px;
+        align-items:center;
+    }
 
-    .search-box input{padding:16px 14px 16px 48px;font-size:15px}
-
-    .menu-heading h2{font-size:17px}
+    .menu-heading h2{font-size:16px}
 
     .menu-heading span{font-size:10px}
+
+    #menuList{
+        grid-template-columns:1fr;
+        gap:11px;
+    }
+
+    .menu-item{
+        min-height:78px;
+        padding:12px 14px;
+        font-size:15px;
+        gap:13px;
+    }
+
+    .menu-icon{
+        width:49px;
+        height:49px;
+        flex-basis:49px;
+        font-size:25px;
+    }
+
+    footer{
+        padding:17px 10px;
+        font-size:11px;
+    }
+
+    footer strong{font-size:13px}
+
+    footer .footer-sub{font-size:10px}
 }
 
+/* AKSESIBILITAS */
 @media(prefers-reduced-motion:reduce){
     *,*::before,*::after{
         scroll-behavior:auto!important;
@@ -378,7 +562,7 @@ footer .footer-sub{
     <p>RESPONSIVE AND SAFETY FIRST</p>
 </header>
 
-<!-- BACKGROUND FOTO AMBULANS + LOGO CENTER -->
+<!-- LOGO BESAR DI TENGAH -->
 <section class="photo-wrap">
 
     <img
@@ -527,9 +711,7 @@ const formSection=document.getElementById("formSection");
 const formFrame=document.getElementById("formFrame");
 const menuHeading=document.querySelector(".menu-heading");
 
-// ======================================
 // PENCARIAN MENU
-// ======================================
 searchInput.addEventListener("input",function(){
 
     let filter=searchInput.value.toLowerCase();
@@ -541,9 +723,7 @@ searchInput.addEventListener("input",function(){
 
 });
 
-// ======================================
-// JAM DIGITAL, HARI, TANGGAL WIB
-// ======================================
+// JAM DIGITAL DAN TANGGAL WIB
 function updateClock(){
 
     const now=new Date();
@@ -588,9 +768,7 @@ function updateClock(){
 updateClock();
 setInterval(updateClock,1000);
 
-// ======================================
 // LOAD GOOGLE FORM
-// ======================================
 function loadForm(url){
 
     formFrame.src=url;
@@ -606,9 +784,7 @@ function loadForm(url){
 
 }
 
-// ======================================
 // KEMBALI KE MENU
-// ======================================
 function backToMenu(){
 
     formFrame.src="";
@@ -625,9 +801,7 @@ function backToMenu(){
 
 }
 
-// ======================================
 // RESPONSIVE IFRAME
-// ======================================
 function resizeIframe(){
 
     formFrame.style.height=window.innerHeight+"px";
